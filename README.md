@@ -4,7 +4,7 @@
 
 **Immersive XR cultural platform · website prototype (V20)**
 
-[![Live demo](https://img.shields.io/badge/▶_Live_demo-GitHub_Pages-8b6f47?style=for-the-badge)](https://USERNAME.github.io/REPO-NAME/)
+[![Live demo](https://img.shields.io/badge/▶_Live_demo-GitHub_Pages-8b6f47?style=for-the-badge)](https://kimanhnguyenfr-cmd.github.io/Peekaboo-Interface/)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
@@ -71,7 +71,7 @@ python3 -m http.server 8000
 1. Push this folder to a GitHub repository.
 2. Go to **Settings → Pages**.
 3. Under **Build and deployment**, choose **Deploy from a branch**, branch `main`, folder `/ (root)`, then **Save**.
-4. After a minute the site is live at `https://USERNAME.github.io/REPO-NAME/` — update the link at the top of this README.
+4. After a minute the site is live at `https://kimanhnguyenfr-cmd.github.io/Peekaboo-Interface/`.
 
 ## Credits
 
