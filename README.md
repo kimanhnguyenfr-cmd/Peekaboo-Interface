@@ -9,7 +9,7 @@
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/Vanilla_JS-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 
-<img src="docs/screenshots/hero.jpg" alt="Peekaboo — hero section" width="100%">
+<img src="docs/screenshots/tour.gif" alt="Peekaboo — animated tour of the interface" width="100%">
 
 **[View the live site →](https://kimanhnguyenfr-cmd.github.io/Peekaboo-Interface/)**
 
@@ -51,11 +51,55 @@ designed with a cinematic, museum-grade look (dark UI, serif display type, frost
 
 ## Preview
 
-| Desktop — séance catalogue | Desktop — collabs & footer |
-|---|---|
-| <img src="docs/screenshots/catalog.jpg" alt="Séance catalogue"> | <img src="docs/screenshots/footer.jpg" alt="Collabs and footer"> |
+> All screenshots are taken from the live site at 1440 × 900 (desktop) and 390 × 844 (mobile).
 
-<p align="center"><img src="docs/screenshots/mobile.jpg" alt="Mobile view" width="280"><br><sub>Mobile — hero slider</sub></p>
+### 1 · Hero slider — 3 featured séances
+
+Full-screen video backgrounds, auto-rotating every 6 seconds, with arrows and progress dots.
+
+| Antiquity — *Walk Through Ancient Lugdunum* | Medieval — *The Lady and the Unicorn* | Maritime — *Inside the Frigate, 1780* |
+|---|---|---|
+| <img src="docs/screenshots/hero-1.jpg" alt="Hero slide 1 — Lugdunum"> | <img src="docs/screenshots/hero-2.jpg" alt="Hero slide 2 — The Lady and the Unicorn"> | <img src="docs/screenshots/hero-3.jpg" alt="Hero slide 3 — Inside the Frigate"> |
+
+### 2 · Discover the séances
+
+| Demo video — *"See what a séance looks like"* | Catalogue — Netflix-style rows by era |
+|---|---|
+| <img src="docs/screenshots/video-intro.jpg" alt="Video intro section"> | <img src="docs/screenshots/catalogue.jpg" alt="Séance catalogue"> |
+| **Category filter** — here: *Maritime* | **Séance detail** — opens on click |
+| <img src="docs/screenshots/category-filter.jpg" alt="Category filter set to Maritime"> | <img src="docs/screenshots/seance-modal.jpg" alt="Séance detail modal"> |
+
+### 3 · The platform
+
+| AI assistant — the guide inside every séance | Compatible devices — draggable coverflow carousel |
+|---|---|
+| <img src="docs/screenshots/ai-assistant.jpg" alt="AI assistant section"> | <img src="docs/screenshots/devices.jpg" alt="Compatible XR devices carousel"> |
+
+<p align="center"><img src="docs/screenshots/subscribe.jpg" alt="Subscribe section with plans" width="80%"><br><sub>Subscribe — mission statement, plans and free trial</sub></p>
+
+### 4 · Partners, FAQ & community
+
+| Museum & media partners | FAQ — accordion |
+|---|---|
+| <img src="docs/screenshots/partners.jpg" alt="Partner logo wall"> | <img src="docs/screenshots/faq.jpg" alt="FAQ accordion"> |
+| **Follow the journey & Collabs** | **Footer** |
+| <img src="docs/screenshots/follow-collabs.jpg" alt="Follow and collabs sections"> | <img src="docs/screenshots/footer.jpg" alt="Footer"> |
+
+### 5 · Bilingual — English / French
+
+Every text on the page switches language from the nav bar.
+
+<p align="center"><img src="docs/screenshots/hero-fr.jpg" alt="French version — La Dame à la Licorne" width="80%"><br><sub>French version — <i>La Dame à la Licorne</i></sub></p>
+
+### 6 · Mobile
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/mobile-hero.jpg" alt="Mobile — hero" width="240"><br><sub>Hero slider</sub></td>
+    <td align="center"><img src="docs/screenshots/mobile-catalogue.jpg" alt="Mobile — catalogue" width="240"><br><sub>Catalogue</sub></td>
+    <td align="center"><img src="docs/screenshots/mobile-modal.jpg" alt="Mobile — séance detail" width="240"><br><sub>Séance detail</sub></td>
+  </tr>
+</table>
 
 ---
 
