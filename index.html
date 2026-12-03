@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Peekaboo — immersive XR experiences that let you step inside history.">
+<title>Peekaboo — Step Inside History</title>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Serif+Text:ital@0;1&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════
+     NAV
+════════════════════════════════════════════════ -->
+<nav class="nav" id="nav">
+  <a class="nav-logo" href="#" aria-label="Peekaboo">
+    <span class="lg lg-P" aria-hidden="true"></span>
+    <span class="lg lg-e1" aria-hidden="true"></span>
+    <span class="lg lg-e2" aria-hidden="true"></span>
+    <span class="lg lg-k" aria-hidden="true"></span>
+    <span class="lg lg-a" aria-hidden="true"></span>
+    <span class="lg lg-b" aria-hidden="true"></span>
+    <span class="lg lg-o1" aria-hidden="true"></span>
+    <span class="lg lg-o2" aria-hidden="true"></span>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#" class="on" data-i18n="nav-home">Home</a></li>
+    <li><a href="#" data-i18n="nav-museums">Museums</a></li>
+    <li><a href="#" data-i18n="nav-categories">Categories</a></li>
+    <li><a href="#partner-with-us" data-i18n="nav-collabs">
+    Collabs</a></li>
+    <li><a href="#" data-i18n="nav-new">New &amp; Notable</a></li>
+    <li><a href="#" data-i18n="nav-about">About us</a></li>
+    
+  </ul>
+
+  <div class="nav-right">
+    <div class="lang-switch" id="langSwitch">
+      <button class="lang-trigger" onclick="toggleLangMenu(event)" aria-haspopup="true" aria-expanded="false">
+        <svg class="globe" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+        </svg>
+        <span id="langLabel">ENG</span>
+        <svg class="chevron" width="9" height="6" viewBox="0 0 9 6" fill="none"><path d="M1 1L4.5 4.5L8 1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="lang-menu" id="langMenu">
+        <button class="lang-option on" data-lang="en" onclick="setLang('en')">ENG</button>
+        <button class="lang-option" data-lang="fr" onclick="setLang('fr')">FR</button>
+      </div>
+    </div>
+    <a class="nav-signin" href="#" data-i18n="nav-signin">Sign In</a>
+    <button class="btn-gold gold-fill" data-i18n="nav-subscribe" onclick="document.getElementById('sub').scrollIntoView({behavior:'smooth'})">Subscribe</button>
+  </div>
+</nav>
+
+
+<!-- ════════════════════════════════════════════════
+     HERO SLIDER  (3 slides, auto-rotates every 6s)
+════════════════════════════════════════════════ -->
+<section class="hero-slider" id="hero">
+  <div class="slides">
+
+    <!-- Slide 1 — Antiquity -->
+    <div class="slide s1 on" data-i="0">
+      <div class="slide-bg"><video class="hero-video" autoplay muted loop playsinline><source src="assets/videos/hero-1.mp4" type="video/mp4"></video></div>
+      <div class="slide-tint"></div>
+      <div class="slide-content">
+        <div class="slide-eyebrow">
+          <span class="slide-tag" data-i18n="hero1-tag">Featured Séance</span>
+          <span class="slide-museum">Lugdunum, Musée Gallo-Romain · Lyon</span>
+        </div>
+        <h1 class="slide-title" data-i18n="hero1-title">Walk Through<br>Ancient Lugdunum</h1>
+        <p class="slide-desc" data-i18n="hero1-desc">Step inside Roman Lugdunum at the height of its power, 43 BC. Wander the forum, witness the baths, feel the city that held the fate of Gaul.</p>
+        <div class="slide-ctas">
+          <button class="btn-white" onclick="openModal(0)">
+            <svg width="13" height="14" viewBox="0 0 13 14"><path d="M1.5 1.5L11.5 7L1.5 12.5V1.5Z" fill="black"/></svg>
+            <span data-i18n="btn-enter">Enter Séance</span>
+          </button>
+          <button class="btn-ghost" onclick="openModal(0)" data-i18n="btn-more">More Info</button>
+        </div>
+        <p class="slide-note" data-i18n="hero1-note">Antiquity &nbsp;·&nbsp; 43 BC &nbsp;·&nbsp; 28 min</p>
+      </div>
+    </div>
+
+    <!-- Slide 2 — Medieval -->
+    <div class="slide s2" data-i="1">
+      <div class="slide-bg"><video class="hero-video" autoplay muted loop playsinline><source src="assets/videos/hero-2.mp4" type="video/mp4"></video></div>
+      <div class="slide-tint"></div>
+      <div class="slide-content">
+        <div class="slide-eyebrow">
+          <span class="slide-tag" data-i18n="hero2-tag">New Séance</span>
+          <span class="slide-museum">Musée National du Moyen Âge, Cluny · Paris</span>
+        </div>
+        <h1 class="slide-title" data-i18n="hero2-title">The Lady and<br>the Unicorn</h1>
+        <p class="slide-desc" data-i18n="hero2-desc">Enter the world of the six celebrated millefleur tapestries. Walk through a mysterious forest where allegories of the five senses unfold around you.</p>
+        <div class="slide-ctas">
+          <button class="btn-white" onclick="openModal(2)">
+            <svg width="13" height="14" viewBox="0 0 13 14"><path d="M1.5 1.5L11.5 7L1.5 12.5V1.5Z" fill="black"/></svg>
+            <span data-i18n="btn-enter">Enter Séance</span>
+          </button>
+          <button class="btn-ghost" onclick="openModal(2)" data-i18n="btn-more">More Info</button>
+        </div>
+        <p class="slide-note" data-i18n="hero2-note">Medieval &nbsp;·&nbsp; c. 1500 &nbsp;·&nbsp; 24 min</p>
+      </div>
+    </div>
+
+    <!-- Slide 3 — Maritime -->
+    <div class="slide s3" data-i="2">
+      <div class="slide-bg"><video class="hero-video" autoplay muted loop playsinline><source src="assets/videos/hero-3.mp4" type="video/mp4"></div>
+      <div class="slide-tint"></div>
+      <div class="slide-content">
+        <div class="slide-eyebrow">
+          <span class="slide-tag" data-i18n="hero3-tag">Just Added</span>
+          <span class="slide-museum">Musée Maritime et Portuaire · Dunkerque</span>
+        </div>
+        <h1 class="slide-title" data-i18n="hero3-title">Inside the<br>Frigate, 1780</h1>
+        <p class="slide-desc" data-i18n="hero3-desc">Board a 74-gun French warship as it undergoes construction in the royal shipyard. From keel to rigging - 18th-century craft made visible.</p>
+        <div class="slide-ctas">
+          <button class="btn-white" onclick="openModal(6)">
+            <svg width="13" height="14" viewBox="0 0 13 14"><path d="M1.5 1.5L11.5 7L1.5 12.5V1.5Z" fill="black"/></svg>
+            <span data-i18n="btn-enter">Enter Séance</span>
+          </button>
+          <button class="btn-ghost" onclick="openModal(6)" data-i18n="btn-more">More Info</button>
+        </div>
+        <p class="slide-note" data-i18n="hero3-note">Maritime &nbsp;·&nbsp; 1780 &nbsp;·&nbsp; 26 min</p>
+      </div>
+    </div>
+
+  </div><!-- /slides -->
+
+  <div class="slider-dots">
+    <button class="dot on" onclick="goTo(0)"></button>
+    <button class="dot" onclick="goTo(1)"></button>
+    <button class="dot" onclick="goTo(2)"></button>
+  </div>
+  <button class="slider-arrow arrow-prev" onclick="goTo(cur-1)">&#8249;</button>
+  <button class="slider-arrow arrow-next" onclick="goTo(cur+1)">&#8250;</button>
+</section>
+
+
+<!-- ════════════════════════════════════════════════
+     VIDEO INTRO  (Vimeo 1081438515, autoplay+muted)
+════════════════════════════════════════════════ -->
+<section class="video-section">
+  <span class="video-eyebrow gold-text" data-i18n="video-eyebrow">Platform Demo</span>
+  <h2 class="video-title" data-i18n="video-title">See what a séance looks like</h2>
+  <p class="video-sub" data-i18n="video-sub">Explore the technology and craft behind Project XR 1001</p>
+  <div class="video-frame">
+    <!-- Demo video: local file today; swap for a Vimeo/YouTube embed
+         later by replacing this <video> with an <iframe> (see .video-frame
+         iframe rule in §6 above, already prepared and just commented out). -->
+    <video autoplay muted loop playsinline>
+    <source
+      src="assets/videos/demo.mp4"
+      type="video/mp4"
+    >
+    Your browser does not support the video element.
+  </video>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════
+     CATEGORY FILTER
+════════════════════════════════════════════════ -->
+<div class="cat-bar">
+  <button class="cat on"  data-cat="All" data-i18n="cat-all">All</button>
+  <button class="cat" data-cat="Antiquity" data-i18n="cat-antiquity">Antiquity</button>
+  <button class="cat" data-cat="Medieval" data-i18n="cat-medieval">Medieval</button>
+  <button class="cat" data-cat="Prehistoric" data-i18n="cat-prehistoric">Prehistoric</button>
+  <button class="cat" data-cat="Maritime" data-i18n="cat-maritime">Maritime</button>
+  <button class="cat" data-cat="Arts" data-i18n="cat-arts">Arts &amp; Décor</button>
+</div>
+
+
+<!-- ════════════════════════════════════════════════
+     CONTENT ROWS
+     Each row has 5 cards.  aurora image is injected
+     via JS (see §SCRIPTS).  Replace .card-img src
+     with actual séance stills before launch.
+════════════════════════════════════════════════ -->
+
+<!-- ROW: Antiquity -->
+<section class="row" data-category="Antiquity">
+  <div class="row-head">
+    <h2 class="row-title" data-i18n="row1-title">Antiquity &amp; Rome</h2>
+    <span class="row-meta">Lugdunum — Lyon</span>
+    <a class="row-see" href="#" data-i18n="row-see">Browse all →</a>
+  </div>
+  <div class="cards-outer">
+    <div class="cards">
+      <div class="card" onclick="openModal(0)">
+        <div class="card-thumb">
+          <img id="card-img-01" class="card-img" style="object-position:20% 25%" alt="Walk Through Ancient Lugdunum" data-i18n-alt="card01-title">
+          <div class="tint tint-ant"></div>
+          <div class="card-play"><svg width="12" height="13" viewBox="0 0 12 13"><path d="M1 1.5L11 7L1 12.5Z" fill="#000"/></svg></div>
+        </div>
+        <div class="card-info">
+          <p class="card-mus">Lugdunum · Lyon</p>
+          <h3 class="card-title" data-i18n="card01-title">Walk Through Ancient Lugdunum</h3>
+          <div class="card-foot"><span class="card-dur">28 min</span><span class="card-tag" data-i18n="cat-antiquity">Antiquity</span></div>
+        </div>
+      </div>
+      <div class="card" onclick="openModal(1)">
+        <div class="card-thumb">
+          <img id="card-img-02" class="card-img" style="object-position:75% 18%" alt="The Amphitheatre at Full Roar" data-i18n-alt="card02-title">
+          <div class="tint tint-ant"></div>
+          <div class="card-new gold-fill">New</div>
+          <div class="card-play"><svg width="12" height="13" viewBox="0 0 12 13"><path d="M1 1.5L11 7L1 12.5Z" fill="#000"/></svg></div>
+        </div>
+        <div class="card-info">
+          <p class="card-mus">Lugdunum · Lyon</p>
+          <h3 class="card-title" data-i18n="card02-title">The Amphitheatre at Full Roar</h3>
+          <div class="card-foot"><span class="card-dur">19 min</span><span class="card-tag" data-i18n="cat-antiquity">Antiquity</span></div>
+        </div>
+      </div>
+      <div class="card" onclick="openModal(8)">
+        <div class="card-thumb">
+          <img id="card-img-03" class="card-img" style="object-position:50% 40%" alt="Deciphering the Rosetta Stone" data-i18n-alt="card03-title">
+          <div class="tint tint-ant"></div>
+          <div class="card-play"><svg width="12" height="13" viewBox="0 0 12 13"><path d="M1 1.5L11 7L1 12.5Z" fill="#000"/></svg></div>
+        </div>
+        <div class="card-info">
+          <p class="card-mus">Champollion · Figeac</p>
+          <h3 class="card-title" data-i18n="card03-title">Deciphering the Rosetta Stone</h3>
+          <div class="card-foot"><span class="card-dur">22 min</span><span class="card-tag" data-i18n="cat-antiquity">Antiquity</span></div>
+        </div>
+      </div>
+      <div class="card" onclick="openModal(0)">
+        <div class="card-thumb">
+          <img id="card-img-04" class="card-img" style="object-position:35% 55%" alt="The Temple of Augustus, Nîmes" data-i18n-alt="card04-title">
+          <div class="tint tint-ant"></div>
+          <div class="card-play"><svg width="12" height="13" viewBox="0 0 12 13"><path d="M1 1.5L11 7L1 12.5Z" fill="#000"/></svg></div>
+        </div>
+        <div class="card-info">
+          <p class="card-mus">Musée de la Romanité · Nîmes</p>
+          <h3 class="card-title" data-i18n="card04-title">The Temple of Augustus at Dawn</h3>
+          <div class="card-foot"><span class="card-dur">18 min</span><span class="card-tag" data-i18n="cat-antiquity">Antiquity</span></div>
+        </div>
+      </div>
+      <div class="card" onclick="openModal(0)">
+        <div class="card-thumb">
+          <img id="card-img-05" class="card-img" style="object-position:88% 30%" alt="Pont du Gard" data-i18n-alt="card05-title">
+          <div class="tint tint-ant"></div>
+          <div class="card-new gold-fill">New</div>
+          <div class="card-play"><svg width="12" height="13" viewBox="0 0 12 13"><path d="M1 1.5L11 7L1 12.5Z" fill="#000"/></svg></div>
+        </div>
+        <div class="card-info">
+          <p class="card-mus">Pont du Gard · Remoulins</p>
+          <h3 class="card-title" data-i18n="card05-title">Pont du Gard - Under Construction</h3>
+          <div class="card-foot"><span class="card-dur">25 min</span><span class="card-tag" data-i18n="cat-antiquity">Antiquity</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROW: Medieval -->
+<section class="row" data-category="Medieval">
+  <div class="row-head">
+    <h2 class="row-title" data-i18n="row2-title">Medieval France</h2>
+    <span class="row-meta">Musée de Cluny · Paris</span>
+    <a class="row-see" href="#" data-i18n="row-see">Browse all →</a>
+  </div>
+  <div class="cards-outer">
+    <div class="cards">
+      <div class="card" onclick="openModal(2)">
+        <div class="card-thumb">
+          <img id="card-img-06" class="card-img" style="object-position:30% 10%" alt="The Lady and the Unicorn" data-i18n-alt="card06-title">
+          <div class="tint tint-med"></div>
+          <div class="card-play"><svg width="12" height="13" viewBox="0 0 12 13"><path d="M1 1.5L11 7L1 12.5Z" fill="#000"/></svg></div>
+        </div>
+        <div class="card-info">
+          <p class="card-mus">Musée de Cluny · Paris</p>
+          <h3 class="card-title" data-i18n="card06-title">The Lady and the Unicorn</h3>
+          <div class="card-foot"><span class="card-dur">24 min</span><span class="card-tag" data-i18n="cat-medieval">Medieval</span></div>
+        </div>
+      </div>
+      <div class="card" onclick="openModal(3)">
+        <div class="card-thumb">
+          <img id="card-img-07" class="card-img" style="object-position:65% 55%" alt="The Roman Baths of Lutetia" data-i18n-alt="card07-title">
+          <div class="tint tint-med"></div>
+          <div class="card-play"><svg width="12" height="13" viewBox="0 0 12 13"><path d="M1 1.5L11 7L1 12.5Z" fill="#000"/></svg></div>
+        </div>
+        <div class="card-info">
+          <p class="card-mus">Musée de Cluny · Paris</p>
+          <h3 class="card-title" data-i18n="card07-title">The Roman Baths of Lutetia</h3>
+          <div class="card-foot"><span class="card-dur">21 min</span><span class="card-tag" data-i18n="cat-medieval">Medieval</span></div>
+        </div>
+      </div>
+      <div class="card" onclick="openModal(9)">
+        <div class="card-thumb">
+          <img id="card-img-08" class="card-img" style="object-position:45% 68%" alt="A Knight's Chamber 1380" data-i18n-alt="card08-title">
+          <div class="tint tint-med"></div>
+          <div class="card-new gold-fill">New</div>
+          <div class="card-play"><svg width="12" height="13" viewBox="0 0 12 13"><path d="M1 1.5L11 7L1 12.5Z" fill="#000"/></svg></div>
+        </div>
+        <div class="card-info">
+          <p class="card-mus">Musée de Cluny · Paris</p>
+          <h3 class="card-title" data-i18n="card08-title">A Knight's Chamber, 1380</h3>
+          <div class="card-foot"><span class="card-dur">17 min</span><span class="card-tag" data-i18n="cat-medieval">Medieval</span></div>
+        </div>
+      </div>
+      <div class="card" onclick="openModal(2)">
+        <div class="card-thumb">
+          <img id="card-img-09" class="card-img" style="object-position:12% 35%" alt="The Scriptorium of Mont Saint-Michel" data-i18n-alt="card09-title">
+          <div class="tint tint-med"></div>
+          <div class="card-play"><svg width="12" height="13" viewBox="0 0 12 13"><path d="M1 1.5L11 7L1 12.5Z" fill="#000"/></svg></div>
+        </div>
+        <div class="card-info">
+          <p class="card-mus">Mont Saint-Michel · Normandie</p>
+          <h3 class="card-title" data-i18n="card09-title">The Scriptorium at Midnight</h3>
+          <div class="card-foot"><span class="card-dur">20 min</span><span class="card-tag" data-i18n="cat-medieval">Medieval</span></div>
+        </div>
+      </div>
+      <div class="card" onclick="openModal(2)">
+        <div class="card-thumb">
+          <img id="card-img-10" class="card-img" style="object-position:80% 48%" alt="The Tournament at Vincennes" data-i18n-alt="card10-title">
+          <div class="tint tint-med"></div>
+          <div class="card-new gold-fill">New</div>
+          <div class="card-play"><svg width="12" height="13" viewBox="0 0 12 13"><path d="M1 1.5L11 7L1 12.5Z" fill="#000"/></svg></div>
+        </div>
+        <div class="card-info">
+          <p class="card-mus">Château de Vincennes</p>
+          <h3 class="card-title" data-i18n="card10-title">The Tournament at Vincennes, 1337</h3>
+          <div class="card-foot"><span class="card-dur">23 min</span><span class="card-tag" data-i18n="cat-medieval">Medieval</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROW: Prehistoric -->
+<section class="row" data-category="Prehistoric">
+  <div class="row-head">
+    <h2 class="row-title" data-i18n="row3-title">Prehistoric Wonders</h2>
+    <span class="row-meta">Tumulus de Bougon · Deux-Sèvres</span>
+    <a class="row-see" href="#" data-i18n="row-see">Browse all →</a>
+  </div>
+  <div class="cards-outer">
+    <div class="cards">
+      <div class="card" onclick="openModal(4)">
+        <div class="card-thumb">
+          <img id="card-img-11" class="card-img" style="object-position:18% 60%" alt="Building the Megaliths" data-i18n-alt="card11-title">
+          <div class="tint tint-pre"></div>
+          <div class="card-play"><svg width="12" height="13" viewBox="0 0 12 13"><path d="M1 1.5L11 7L1 12.5Z" fill="#000"/></svg></div>
+        </div>
+        <div class="card-info">
+          <p class="card-mus">Tumulus de Bougon</p>
+          <h3 class="card-title" data-i18n="card11-title">Building the Megaliths, 4700 BC</h3>
+          <div class="card-foot"><span class="card-dur">31 min</span><span class="card-tag" data-i18n="cat-prehistoric">Prehistoric</span></div>
+        </div>
+      </div>
+      <div class="card" onclick="openModal(5)">
+        <div class="card-thumb">
+          <img id="card-img-12" class="card-img" style="object-position:82% 75%" alt="Inside the Tumulus" data-i18n-alt="card12-title">
+          <div class="tint tint-pre"></div>
+          <div class="card-new gold-fill">New</div>
+          <div class="card-play"><svg width="12" height="13" viewBox="0 0 12 13"><path d="M1 1.5L11 7L1 12.5Z" fill="#000"/></svg></div>
+        </div>
+        <div class="card-info">
+          <p class="card-mus">Tumulus de Bougon</p>
+          <h3 class="card-title" data-i18n="card12-title">Inside the Tumulus</h3>
+          <div class="card-foot"><span class="card-dur">16 min</span><span class="card-tag" data-i18n="cat-prehistoric">Prehistoric</span></div>
+        </div>
+      </div>
+      <div class="card" onclick="openModal(10)">
+        <div class="card-thumb">
+          <img id="card-img-13" class="card-img" style="object-position:50% 88%" alt="The First Fire" data-i18n-alt="card13-title">
+          <div class="tint tint-pre"></div>
+          <div class="card-play"><svg width="12" height="13" viewBox="0 0 12 13"><path d="M1 1.5L11 7L1 12.5Z" fill="#000"/></svg></div>
+        </div>
+        <div class="card-info">
+          <p class="card-mus">Tumulus de Bougon</p>
+          <h3 class="card-title" data-i18n="card13-title">The First Fire, 4500 BC</h3>
+          <div class="card-foot"><span class="card-dur">14 min</span><span class="card-tag" data-i18n="cat-prehistoric">Prehistoric</span></div>
+        </div>
+      </div>
+      <div class="card" onclick="openModal(4)">
+        <div class="card-thumb">
+          <img id="card-img-14" class="card-img" style="object-position:40% 70%" alt="Cave Painters of Font-de-Gaume" data-i18n-alt="card14-title">
+          <div class="tint tint-pre"></div>
+          <div class="card-play"><svg width="12" height="13" viewBox="0 0 12 13"><path d="M1 1.5L11 7L1 12.5Z" fill="#000"/></svg></div>
+        </div>
+        <div class="card-info">
+          <p class="card-mus">Font-de-Gaume · Périgord</p>
+          <h3 class="card-title" data-i18n="card14-title">The Cave Painters of Font-de-Gaume</h3>
+          <div class="card-foot"><span class="card-dur">27 min</span><span class="card-tag" data-i18n="cat-prehistoric">Prehistoric</span></div>
+        </div>
+      </div>
+      <div class="card" onclick="openModal(4)">
+        <div class="card-thumb">
+          <img id="card-img-15" class="card-img" style="object-position:60% 82%" alt="Carnac Alignments at Sunrise" data-i18n-alt="card15-title">
+          <div class="tint tint-pre"></div>
+          <div class="card-new gold-fill">New</div>
+          <div class="card-play"><svg width="12" height="13" viewBox="0 0 12 13"><path d="M1 1.5L11 7L1 12.5Z" fill="#000"/></svg></div>
+        </div>
+        <div class="card-info">
+          <p class="card-mus">Carnac · Bretagne</p>
+          <h3 class="card-title" data-i18n="card15-title">Carnac Alignments at Sunrise</h3>
+          <div class="card-foot"><span class="card-dur">19 min</span><span class="card-tag" data-i18n="cat-prehistoric">Prehistoric</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROW: Maritime -->
+<section class="row" data-category="Maritime">
+  <div class="row-head">
+    <h2 class="row-title" data-i18n="row4-title">Maritime Heritage</h2>
+    <span class="row-meta">Musée Maritime · Dunkerque</span>
+    <a class="row-see" href="#" data-i18n="row-see">Browse all →</a>
+  </div>
+  <div class="cards-outer">
+    <div class="cards">
+      <div class="card" onclick="openModal(6)">
+        <div class="card-thumb">
+          <img id="card-img-16" class="card-img" style="object-position:40% 14%" alt="Inside the Frigate 1780" data-i18n-alt="card16-title">
+          <div class="tint tint-mar"></div>
+          <div class="card-play"><svg width="12" height="13" viewBox="0 0 12 13"><path d="M1 1.5L11 7L1 12.5Z" fill="#000"/></svg></div>
+        </div>
+        <div class="card-info">
+          <p class="card-mus">Musée Maritime · Dunkerque</p>
+          <h3 class="card-title" data-i18n="card16-title">Inside the Frigate, 1780</h3>
+          <div class="card-foot"><span class="card-dur">26 min</span><span class="card-tag" data-i18n="cat-maritime">Maritime</span></div>
+        </div>
+      </div>
+      <div class="card" onclick="openModal(7)">
+        <div class="card-thumb">
+          <img id="card-img-17" class="card-img" style="object-position:70% 8%" alt="The Great Storm 1703" data-i18n-alt="card17-title">
+          <div class="tint tint-mar"></div>
+          <div class="card-new gold-fill">New</div>
+          <div class="card-play"><svg width="12" height="13" viewBox="0 0 12 13"><path d="M1 1.5L11 7L1 12.5Z" fill="#000"/></svg></div>
+        </div>
+        <div class="card-info">
+          <p class="card-mus">Musée Maritime · Dunkerque</p>
+          <h3 class="card-title" data-i18n="card17-title">The Great Storm of 1703</h3>
+          <div class="card-foot"><span class="card-dur">22 min</span><span class="card-tag" data-i18n="cat-maritime">Maritime</span></div>
+        </div>
+      </div>
+      <div class="card" onclick="openModal(11)">
+        <div class="card-thumb">
+          <img id="card-img-18" class="card-img" style="object-position:55% 30%" alt="The Corsair's Last Voyage" data-i18n-alt="card18-title">
+          <div class="tint tint-mar"></div>
+          <div class="card-play"><svg width="12" height="13" viewBox="0 0 12 13"><path d="M1 1.5L11 7L1 12.5Z" fill="#000"/></svg></div>
+        </div>
+        <div class="card-info">
+          <p class="card-mus">Musée Maritime · Dunkerque</p>
+          <h3 class="card-title" data-i18n="card18-title">The Corsair's Last Voyage</h3>
+          <div class="card-foot"><span class="card-dur">24 min</span><span class="card-tag" data-i18n="cat-maritime">Maritime</span></div>
+        </div>
+      </div>
+      <div class="card" onclick="openModal(6)">
+        <div class="card-thumb">
+          <img id="card-img-19" class="card-img" style="object-position:22% 20%" alt="The Port of La Rochelle" data-i18n-alt="card19-title">
+          <div class="tint tint-mar"></div>
+          <div class="card-play"><svg width="12" height="13" viewBox="0 0 12 13"><path d="M1 1.5L11 7L1 12.5Z" fill="#000"/></svg></div>
+        </div>
+        <div class="card-info">
+          <p class="card-mus">Musée Maritime · La Rochelle</p>
+          <h3 class="card-title" data-i18n="card19-title">The Port of La Rochelle, 1628</h3>
+          <div class="card-foot"><span class="card-dur">21 min</span><span class="card-tag" data-i18n="cat-maritime">Maritime</span></div>
+        </div>
+      </div>
+      <div class="card" onclick="openModal(6)">
+        <div class="card-thumb">
+          <img id="card-img-20" class="card-img" style="object-position:85% 15%" alt="Jean Bart's Last Battle" data-i18n-alt="card20-title">
+          <div class="tint tint-mar"></div>
+          <div class="card-new gold-fill">New</div>
+          <div class="card-play"><svg width="12" height="13" viewBox="0 0 12 13"><path d="M1 1.5L11 7L1 12.5Z" fill="#000"/></svg></div>
+        </div>
+        <div class="card-info">
+          <p class="card-mus">Musée Maritime · Dunkerque</p>
+          <h3 class="card-title" data-i18n="card20-title">Jean Bart's Last Battle, 1696</h3>
+          <div class="card-foot"><span class="card-dur">29 min</span><span class="card-tag" data-i18n="cat-maritime">Maritime</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROW: Arts -->
+<section class="row" data-category="Arts">
+  <div class="row-head">
+    <h2 class="row-title" data-i18n="row5-title">Arts &amp; Decorative</h2>
+    <span class="row-meta" data-i18n="row5-meta">Across France</span>
+    <a class="row-see" href="#" data-i18n="row-see">Browse all →</a>
+  </div>
+  <div class="cards-outer">
+    <div class="cards">
+      <div class="card" onclick="openModal(12)">
+        <div class="card-thumb">
+          <img id="card-img-21" class="card-img" style="object-position:25% 48%" alt="Inside the Sculptor's Workshop" data-i18n-alt="card21-title">
+          <div class="tint tint-art"></div>
+          <div class="card-play"><svg width="12" height="13" viewBox="0 0 12 13"><path d="M1 1.5L11 7L1 12.5Z" fill="#000"/></svg></div>
+        </div>
+        <div class="card-info">
+          <p class="card-mus">Musée des Augustins · Toulouse</p>
+          <h3 class="card-title" data-i18n="card21-title">Inside the Sculptor's Workshop</h3>
+          <div class="card-foot"><span class="card-dur">20 min</span><span class="card-tag" data-i18n="cat-arts">Arts</span></div>
+        </div>
+      </div>
+      <div class="card" onclick="openModal(13)">
+        <div class="card-thumb">
+          <img id="card-img-22" class="card-img" style="object-position:60% 80%" alt="The Alsatian Village 1880" data-i18n-alt="card22-title">
+          <div class="tint tint-art"></div>
+          <div class="card-new gold-fill">New</div>
+          <div class="card-play"><svg width="12" height="13" viewBox="0 0 12 13"><path d="M1 1.5L11 7L1 12.5Z" fill="#000"/></svg></div>
+        </div>
+        <div class="card-info">
+          <p class="card-mus">Écomusée d'Alsace</p>
+          <h3 class="card-title" data-i18n="card22-title">The Alsatian Village, 1880</h3>
+          <div class="card-foot"><span class="card-dur">29 min</span><span class="card-tag" data-i18n="cat-arts">Arts</span></div>
+        </div>
+      </div>
+      <div class="card" onclick="openModal(14)">
+        <div class="card-thumb">
+          <img id="card-img-23" class="card-img" style="object-position:85% 45%" alt="The Lacemakers of Alsace" data-i18n-alt="card23-title">
+          <div class="tint tint-art"></div>
+          <div class="card-play"><svg width="12" height="13" viewBox="0 0 12 13"><path d="M1 1.5L11 7L1 12.5Z" fill="#000"/></svg></div>
+        </div>
+        <div class="card-info">
+          <p class="card-mus">Écomusée d'Alsace</p>
+          <h3 class="card-title" data-i18n="card23-title">The Lacemakers of Alsace</h3>
+          <div class="card-foot"><span class="card-dur">18 min</span><span class="card-tag" data-i18n="cat-arts">Arts</span></div>
+        </div>
+      </div>
+      <div class="card" onclick="openModal(12)">
+        <div class="card-thumb">
+          <img id="card-img-24" class="card-img" style="object-position:10% 65%" alt="The Weavers of Aubusson" data-i18n-alt="card24-title">
+          <div class="tint tint-art"></div>
+          <div class="card-play"><svg width="12" height="13" viewBox="0 0 12 13"><path d="M1 1.5L11 7L1 12.5Z" fill="#000"/></svg></div>
+        </div>
+        <div class="card-info">
+          <p class="card-mus">Cité de la Tapisserie · Aubusson</p>
+          <h3 class="card-title" data-i18n="card24-title">The Weavers of Aubusson</h3>
+          <div class="card-foot"><span class="card-dur">22 min</span><span class="card-tag" data-i18n="cat-arts">Arts</span></div>
+        </div>
+      </div>
+      <div class="card" onclick="openModal(12)">
+        <div class="card-thumb">
+          <img id="card-img-25" class="card-img" style="object-position:48% 36%" alt="A Perfumer's Workshop Grasse" data-i18n-alt="card25-title">
+          <div class="tint tint-art"></div>
+          <div class="card-new gold-fill">New</div>
+          <div class="card-play"><svg width="12" height="13" viewBox="0 0 12 13"><path d="M1 1.5L11 7L1 12.5Z" fill="#000"/></svg></div>
+        </div>
+        <div class="card-info">
+          <p class="card-mus">Musée du Parfum · Grasse</p>
+          <h3 class="card-title" data-i18n="card25-title">A Perfumer's Workshop, 1850</h3>
+          <div class="card-foot"><span class="card-dur">16 min</span><span class="card-tag" data-i18n="cat-arts">Arts</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ════════════════════════════════════════════════
+     ia-assistant
+════════════════════════════════════════════════ -->
+
+<section class="ia-assistant">
+
+  <div class="ia-image">
+    <img src="assets/images/ai-assistant.png" alt="AI Assistant">
+  </div>
+
+
+  <div class="ia-content">
+
+    <span class="subtitle" data-i18n="ia-eyebrow">IA ASSISTANT</span>
+
+    <h2 data-i18n="ia-title">
+      Your intelligent companion, always by your side
+    </h2>
+
+    <p data-i18n="ia-p1">
+      With our AI Assistant, you are never alone.
+      It accompanies you every step of the way, answers your questions,
+      provides guidance, and helps you move forward with confidence.
+    </p>
+
+    <p data-i18n="ia-p2">
+      A smart and caring digital companion, available anytime,
+      ready to listen, support, and inspire you every day.
+    </p>
+
+    <button data-i18n="ia-btn">
+      Discover your AI Assistant
+    </button>
+
+  </div>
+
+</section>
+
+<!-- ════════════════════════════════════════════════
+    COMPATIBLE DEVICES  (coverflow carousel, placeholder images)
+════════════════════════════════════════════════ -->
+<section class="devices-section" id="devices">
+  <div class="devices-head">
+    <span class="devices-eyebrow gold-text" data-i18n="devices-eyebrow">Compatible Devices</span>
+    <h2 class="devices-title" data-i18n="devices-title">Works with the headset you already own</h2>
+    <p class="devices-sub" data-i18n="devices-sub">Peekaboo streams natively to every major XR platform - drag to browse.</p>
+  </div>
+
+  <div class="devices-carousel-wrap">
+    <button class="slider-arrow devices-arrow arrow-prev" id="devicesPrev" aria-label="Previous device">&#8249;</button>
+    <div class="devices-viewport" id="devicesViewport">
+      <div class="devices-track" id="devicesTrack">
+        <div class="device-card"><div class="device-img"><img src="assets/images/devices/device-01.jpg" alt="Meta Quest 3/3S" data-i18n-alt="device1-name"></div><p class="device-name" data-i18n="device1-name">Meta Quest 3/3S</p></div>
+        <div class="device-card"><div class="device-img"><img src="assets/images/devices/device-02.jpg" alt="Pico 4 Ultra" data-i18n-alt="device2-name"></div><p class="device-name" data-i18n="device2-name">Pico 4 Ultra</p></div>
+        <div class="device-card"><div class="device-img"><img src="assets/images/devices/device-03.jpg" alt="Samsung Galaxy XR
+          " data-i18n-alt="device3-name"></div><p class="device-name" data-i18n="device3-name">Samsung Galaxy XR</p></div>
+        <div class="device-card"><div class="device-img"><img src="assets/images/devices/device-04.jpg" alt="Apple Vision Pro" data-i18n-alt="device4-name"></div><p class="device-name" data-i18n="device4-name">Apple Vision Pro</p></div>
+        <div class="device-card"><div class="device-img"><img src="assets/images/devices/device-05.jpg" alt="Viture Luma" data-i18n-alt="device5-name"></div><p class="device-name" data-i18n="device5-name">Viture Luma</p></div>
+        <div class="device-card"><div class="device-img"><img src="assets/images/devices/device-06.jpg" alt="Valve Steam Frame" data-i18n-alt="device6-name"></div><p class="device-name" data-i18n="device6-name">Valve Steam Frame</p></div>
+        <div class="device-card"><div class="device-img"><img src="assets/images/devices/device-07.jpg" alt="Rokid Glasses" data-i18n-alt="device7-name"></div><p class="device-name" data-i18n="device7-name">Rokid Glasses</p></div>
+        <div class="device-card"><div class="device-img"><img src="assets/images/devices/device-08.jpg" alt="XREAL" data-i18n-alt="device8-name"></div><p class="device-name" data-i18n="device8-name">XREAL</p></div>
+      </div>
+    </div>
+    <button class="slider-arrow devices-arrow arrow-next" id="devicesNext" aria-label="Next device">&#8250;</button>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     SUBSCRIBE / PRICING
+════════════════════════════════════════════════ -->
+<div class="sub-section" id="sub">
+  <div class="sub-box">
+    <div class="gold-line"></div>
+    <div class="gold-line"></div>
+    <div class="sub-copy">
+      <h2 data-i18n="sub-title">We’re building<br>a new way to<br>understand the world.</h2>
+      <p data-i18n="sub-p">Unlock the full Peekaboo library with 40+ virtual séances across France's greatest museums. We are redefining the future of learning by creating immersive VR experiences that allow people to explore, understand and connect with the world in entirely new ways.</p>
+    </div>
+    <div class="sub-right">
+      <div class="plans">
+        <div class="plan">
+          <p class="plan-name" data-i18n="plan1-name">Peekaboo Basic</p>
+          <p class="plan-price">€0<small data-i18n="per-mo">/mo</small></p>
+          <p class="plan-note" data-i18n="plan1-note">With ads · Limited séances</p>
+        </div>
+        <div class="plan feat">
+          <p class="plan-name gold-text" data-i18n="plan2-name">Peekaboo Premium</p>
+          <p class="plan-price">€9.99<small data-i18n="per-mo">/mo</small></p>
+          <span class="plan-badge" data-i18n="plan2-badge">1st month free</span>
+          <p class="plan-note" data-i18n="plan2-note">No ads · Most séances included</p>
+        </div>
+      </div>
+      <button class="btn-gold" style="width:100%; padding:14px; font-size:13px; letter-spacing:.06em" data-i18n="sub-btn">Start Free Trial</button>
+      <p class="plan-disclaimer" data-i18n="plan-disclaimer">Some séances are set by the museum as pay-per-access, even on Premium.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     LOGOS
+════════════════════════════════════════════════ -->
+<section class="partners">
+
+  <h2 data-i18n="partners-title">Nos partenaires prestigieux</h2>
+
+  <div class="logo-container">
+
+    <!-- Dòng 1 chạy trái -->
+    <div class="logo-line">
+      <div class="logo-track left">
+
+        <img src="assets/images/logos/louvre.png">
+        <img src="assets/images/logos/orsay.png">
+        <img src="assets/images/logos/pompidou.png">
+        <img src="assets/images/logos/versailles.png">
+        <img src="assets/images/logos/quai-branly.png">
+        <img src="assets/images/logos/france-tv.png">
+        <img src="assets/images/logos/arte.png">
+
+        <!-- Lặp lại -->
+        <img src="assets/images/logos/louvre.png">
+        <img src="assets/images/logos/orsay.png">
+        <img src="assets/images/logos/pompidou.png">
+        <img src="assets/images/logos/versailles.png">
+        <img src="assets/images/logos/quai-branly.png">
+        <img src="assets/images/logos/france-tv.png">
+        <img src="assets/images/logos/arte.png">
+
+      </div>
+    </div>
+
+
+    <!-- Dòng 2 chạy phải -->
+    <div class="logo-line">
+      <div class="logo-track right">
+
+        <img src="assets/images/logos/tf1.png">
+        <img src="assets/images/logos/canal-plus.png">
+        <img src="assets/images/logos/radio-france.png">
+        <img src="assets/images/logos/ina.png">
+        <img src="assets/images/logos/mur.png">
+        <img src="assets/images/logos/culturebox.png">
+        <img src="assets/images/logos/science.png">
+
+        <!-- Lặp lại -->
+        <img src="assets/images/logos/tf1.png">
+        <img src="assets/images/logos/canal-plus.png">
+        <img src="assets/images/logos/radio-france.png">
+        <img src="assets/images/logos/ina.png">
+        <img src="assets/images/logos/mur.png">
+        <img src="assets/images/logos/culturebox.png">
+        <img src="assets/images/logos/science.png">
+
+      </div>
+    </div>
+
+  </div>
+
+
+
+<!-- ════════════════════════════════════════════════
+    FAQ
+════════════════════════════════════════════════ -->
+<section class="faq-section">
+  <div class="faq-head">
+    <span class="faq-eyebrow" data-i18n="faq-eyebrow">FAQ</span>
+    <h2 class="faq-title" data-i18n="faq-title">Frequently Asked Questions</h2>
+    <p class="faq-sub" data-i18n="faq-sub">Everything you need to know before stepping inside history.</p>
+  </div>
+
+  <div class="faq-list">
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span data-i18n="faq1-q">What exactly is a virtual séance?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        <p class="faq-a-inner" data-i18n="faq1-a">A virtual séance is an immersive 3D experience that recreates spaces, moments or worlds that <em>don't exist in the physical world</em> - a Roman forum in 43 BC, a sealed prehistoric cave, a 17th-century frigate under construction. Unlike a documentary or a tour, you step inside and move around freely, guided by an AI companion that narrates, answers your questions, and adapts to your pace.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span data-i18n="faq2-q">Do I need a VR headset to access séances?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        <p class="faq-a-inner" data-i18n="faq2-a">No. Every séance runs directly in your web browser - on a laptop, tablet, or smartphone - with no app or plugin required. If you do own a VR headset (Quest, Vision Pro, etc.), simply open the same URL and the experience automatically switches to full stereoscopic mode. A headset is a bonus, not a requirement.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span data-i18n="faq3-q">How does the museum partnership work?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        <p class="faq-a-inner" data-i18n="faq3-a">Museums commission Peekaboo to digitise and reconstruct their collections as XR experiences (our studio service). Once a séance is produced, the museum gains free access to the Peekaboo platform - their visitors can discover séances on-site, and subscribers worldwide can access them from home. Museums retain full rights to their original content; Peekaboo holds the rights to the XR version and shares a percentage of subscription revenue attributed to that museum's content.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span data-i18n="faq4-q">What languages are available?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        <p class="faq-a-inner" data-i18n="faq4-a">Our AI companion is available in 12 languages at launch, including French, English, Spanish, German, Italian, Japanese, Mandarin, Portuguese, Dutch, Korean, Arabic, and Vietnamese. You select your language when you enter a séance, and the narration, interface, and Q&amp;A all switch automatically. Additional languages are added regularly.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span data-i18n="faq5-q">Is Peekaboo available for schools and universities?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        <p class="faq-a-inner" data-i18n="faq5-a">Yes. We offer class and institution licences starting at €9 per student per year, giving an entire class simultaneous access to the full library. Séances are mapped to national curricula for history, art history, and geography across France, Belgium, Switzerland, and Canada. Contact us at <a href="mailto:schools@peekaboo.com">schools@peekaboo.com</a> for group pricing and a free demo for your establishment.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span data-i18n="faq6-q">Can I access Peekaboo during my museum visit?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        <p class="faq-a-inner" data-i18n="faq6-a">Yes, partner museums provide on-site access to their virtual séances as a free extension of the physical visit. Look for the Peekaboo corner in the museum, or scan the QR code at participating exhibitions. These on-site séances show spaces and objects that don't physically exist in the gallery, they complement your visit, not replace it.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span data-i18n="faq7-q">How is the content validated for accuracy?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        <p class="faq-a-inner" data-i18n="faq7-a">Every séance is co-produced with the museum's curatorial team. Historians and subject specialists review all 3D reconstructions, narration scripts, and AI responses before a séance goes live. Our AI companion is explicitly trained on curator-validated sources only, it will tell you when something is a scholarly reconstruction rather than a documented certainty.</p>
+      </div>
+    </div>
+
+  </div>
+
+
+<!-- ════════════════════════════════════════════════
+    FOLLOW US
+════════════════════════════════════════════════ -->
+
+<section class="follow-section">
+  <span class="follow-eyebrow" data-i18n="follow-eyebrow">Community</span>
+  <h2 class="follow-title" data-i18n="follow-title">Follow the journey</h2>
+  <p class="follow-sub" data-i18n="follow-sub">
+    Behind-the-scenes, new séance drops and museum stories every week.
+  </p>
+
+  <div class="follow-pills">
+
+    <!-- Instagram -->
+    <a class="follow-pill instagram" href="https://instagram.com/peekaboo_xr" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+      </svg>
+      Instagram
+      <span class="follow-count">@peekaboo_xr</span>
+    </a>
+
+    <!-- YouTube -->
+    <a class="follow-pill youtube" href="https://youtube.com/@peekaboo_xr" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.54C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/>
+        <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor" stroke="none"/>
+      </svg>
+      YouTube
+    </a>
+
+    <!-- LinkedIn -->
+    <a class="follow-pill linkedin" href="https://linkedin.com/company/peekaboo-xr" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+        <rect x="2" y="9" width="4" height="12"/>
+        <circle cx="4" cy="4" r="2"/>
+      </svg>
+      LinkedIn
+    </a>
+
+    <!-- X / Twitter -->
+    <a class="follow-pill x" href="https://x.com/peekaboo_xr" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+      </svg>
+      X / Twitter
+    </a>
+
+    <!-- TikTok -->
+    <a class="follow-pill tiktok" href="https://tiktok.com/@peekaboo_xr" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.79 1.53V6.77a4.85 4.85 0 0 1-1.02-.08z"/>
+      </svg>
+      TikTok
+    </a>
+
+  </div>
+
+  
+</section>
+
+
+
+<!-- ════════════════════════════════════════════════
+    COLLABS
+════════════════════════════════════════════════ -->
+<section id="partner-with-us" class="partner-section">
+
+    <div class="partner-card">
+
+        <h2 data-i18n="collabs-title">Collabs 🔥</h2>
+
+        <p data-i18n="collabs-p">
+            Great partnerships starts with a conversation.
+            Say hello!
+        </p>
+
+        <a href="https://cal.com/yourname" class="partner-btn gold-fill" data-i18n="collabs-btn">
+            Schedule a Call
+        </a>
+
+    </div>
+
+</section>
+
+<!-- ════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════ -->
+<footer>
+  <div class="ft-grid">
+    <div class="ft-brand">
+      <span class="logo-full" role="img" aria-label="Peekaboo"></span>
+      <p data-i18n="ft-tagline">The immersive cultural platform.<br>Explore freely. Understand deeply.</p>
+    </div>
+    <div class="ft-col">
+      <h5 data-i18n="ft-col1-h">Platform</h5>
+      <ul>
+        <li><a href="#" data-i18n="ft-all-seances">All Séances</a></li>
+        <li><a href="#" data-i18n="nav-museums">Museums</a></li>
+        <li><a href="#" data-i18n="nav-new">New &amp; Notable</a></li>
+        <li><a href="#" data-i18n="ft-for-schools">For Schools</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h5 data-i18n="ft-col2-h">Company</h5>
+      <ul>
+        <li><a href="#" data-i18n="ft-about">About Peekaboo</a></li>
+        <li><a href="#" data-i18n="ft-partner">Partner With Us</a></li>
+        <li><a href="#" data-i18n="ft-press">Press</a></li>
+        <li><a href="#" data-i18n="ft-careers">Careers</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h5 data-i18n="ft-col3-h">Legal</h5>
+      <ul>
+        <li><a href="#" data-i18n="ft-privacy">Privacy Policy</a></li>
+        <li><a href="#" data-i18n="ft-terms">Terms of Use</a></li>
+        <li><a href="#" data-i18n="ft-cookies">Cookies</a></li>
+        <li><a href="#" data-i18n="ft-a11y">Accessibility</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <p class="ft-copy" data-i18n="ft-copy">© 2026 Peekaboo XR - Paris, France. All rights reserved.</p>
+    <span class="gold-text" style="font-family:var(--ui);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase">Project XR 1001</span>
+  </div>
+</footer>
+
+
+<!-- ════════════════════════════════════════════════
+     MODAL  (séance detail overlay)
+════════════════════════════════════════════════ -->
+<div class="overlay" id="overlay" onclick="bgClose(event)">
+  <div class="modal" id="modal">
+    <div class="gold-line"></div>
+    <button class="close-btn" onclick="closeModal()">×</button>
+    <div class="modal-hero">
+      <img id="modal-img" alt="">
+    </div>
+    <div class="modal-body">
+      <p class="modal-eye" id="modal-eye"></p>
+      <h2 class="modal-title" id="modal-title"></h2>
+      <div class="modal-metas">
+        <span id="modal-dur"></span>
+        <span id="modal-year"></span>
+        <span id="modal-cat"></span>
+      </div>
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="modal-acts">
+        <button class="btn-white" style="font-size:13px">
+          <svg width="12" height="13" viewBox="0 0 12 13"><path d="M1 1.5L11 7L1 12.5Z" fill="#000"/></svg>
+          <span data-i18n="btn-enter">Enter Séance</span>
+        </button>
+        <button class="btn-ghost" style="font-size:13px"
+          onclick="document.getElementById('sub').scrollIntoView({behavior:'smooth'});closeModal()"
+          data-i18n="modal-subscribe">
+          Subscribe to Access
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════
+     SCRIPTS
+════════════════════════════════════════════════ -->
+<script src="js/main.js"></script>
+
+</body>
+</html>
